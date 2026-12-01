@@ -255,7 +255,7 @@ export function DualChannelConsole() {
 
             <p className="m-0 text-sm text-[var(--ink-bay-muted)] [overflow-wrap:anywhere]">
               {locked
-                ? "Juror ML-KEM-1024 secret keys throw DECRYPTION_FAILED on this envelope. DocketDesk.sol blocks unseal receipts until deterministic tally finalizes."
+                ? "Juror ML-KEM-1024 keys are refused with NOT_A_RECIPIENT on this envelope. DocketDesk.sol blocks unseal receipts until deterministic tally finalizes."
                 : `Contact: ${DEMO_IDENTITY.contactOrHandle} · Applicant: ${DEMO_IDENTITY.applicantQorAddress}`}
             </p>
 
