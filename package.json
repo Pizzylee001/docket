@@ -1,0 +1,46 @@
+{
+  "name": "docket",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Post-quantum double-blind evaluation desk and sealed-ballot ledger on QoreChain Diana.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "compile:contracts": "hardhat compile",
+    "test:contracts": "hardhat test",
+    "test:crypto": "vitest run",
+    "test": "pnpm run test:contracts && pnpm run test:crypto",
+    "deploy:diana": "node scripts/deploy-diana.mjs",
+    "live-proof": "node scripts/live-proof.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.7",
+    "@qorechain/evm": "^0.14.0",
+    "@qorechain/pqc": "^0.2.3",
+    "@qorechain/qoreseal": "^0.1.0",
+    "@qorechain/qoresign": "^0.2.0",
+    "@qorechain/qorex-types": "^0.1.0",
+    "@qorechain/sdk": "^0.14.0",
+    "next": "^15.5.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "viem": "^2.30.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-viem": "^2.0.1",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "hardhat": "^2.22.18",
+    "tailwindcss": "^4.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.0"
+  }
+}
