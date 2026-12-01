@@ -15,7 +15,7 @@ Docket protects double-blind evaluations against classical key compromise (Q-Day
 
 3. **Dual-Channel Post-Quantum Isolation (`@qorechain/qoreseal`):**
    - **Channel 01 (Juror Dossier):** Sealed in `hybrid` mode (`ML-KEM-1024 + X25519`) with `anonymous: true` to `[juror1, juror2, juror3, auditor]` and AAD `docket-v1|qorechain-diana|round:<id>|sub:<id>|dossier`. Contains zero author names, organizations, or contact handles.
-   - **Channel 02 (Identity Custody):** Sealed in `hybrid` mode strictly to `[chair, auditor]` with AAD `docket-v1|qorechain-diana|round:<id>|sub:<id>|identity`. Juror keys throw `DECRYPTION_FAILED` on Channel 02.
+   - **Channel 02 (Identity Custody):** Sealed in `hybrid` mode strictly to `[chair, auditor]` with AAD `docket-v1|qorechain-diana|round:<id>|sub:<id>|identity`. Juror keys are refused with `NOT_A_RECIPIENT` on Channel 02 (and tampered AAD throws `DECRYPTION_FAILED`).
    - **Channel 03 (Juror Critiques):** Sealed to `[applicant, chair, auditor]` with AAD `docket-v1|qorechain-diana|round:<id>|sub:<id>|critique`, keeping reviewer comments confidential while anchoring `keccak256` hashes inside each ballot commitment.
 
 4. **Anti-Herding Commit-Reveal Ballots:**

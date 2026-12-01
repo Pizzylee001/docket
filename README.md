@@ -5,8 +5,11 @@
 ![Docket Dual-Channel QoreSeal Console](public/docket-cover-1600x900.png)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0A5E68.svg)](LICENSE)
+[![Live App: Vercel](https://img.shields.io/badge/Live%20App-docket--red--mu.vercel.app-0A5E68.svg)](https://docket-red-mu.vercel.app)
 [![Network: QoreChain Diana](https://img.shields.io/badge/QoreChain-Diana%20EVM%209800-0B6B53.svg)](https://explore.qore.network/address/0xcae1a5a1597abe49d0e5d3303f13aed59aeafc9c)
 [![Verifier: 31/31 PASS](https://img.shields.io/badge/pnpm%20verify-31%2F31%20PASS-0B6B53.svg)](docs/EVIDENCE.md)
+
+**Live Deployment:** [https://docket-red-mu.vercel.app](https://docket-red-mu.vercel.app)
 
 ## Overview
 
@@ -16,7 +19,7 @@ Docket fixes both failures on **QoreChain Diana**:
 
 1. **Dual-Channel Post-Quantum Sealing (`@qorechain/qoreseal`):** Each applicant seals two separate hybrid **ML-KEM-1024 + X25519** envelopes in the browser with round-bound AAD:
    - **Channel 01 (Juror Dossier):** Sealed with `anonymous: true` to `[juror1, juror2, juror3, auditor]`. Holds only technical claims, methodology, and scope.
-   - **Channel 02 (Identity Custody):** Sealed strictly to `[chair, auditor]`. Juror ML-KEM-1024 keys fail decryption with `DECRYPTION_FAILED`.
+   - **Channel 02 (Identity Custody):** Sealed strictly to `[chair, auditor]`. Juror ML-KEM-1024 keys are refused with `NOT_A_RECIPIENT`.
 2. **ML-DSA-87 Precompile Enforcement (`DocketDesk.sol`):** Every authority action on chain verifies a 4,627-byte NIST FIPS 204 ML-DSA-87 signature through `0x...0a01` (`pqcVerify`) against a registered 2,592-byte public key with `possessionProven == true` from the 4-tuple `0x...0a02` (`pqcKeyStatus`) precompile. Compromised classical ECDSA keys hold zero authority.
 3. **Anti-Herding Commit-Reveal Ballots & Deterministic Tally:** Jurors commit `keccak256` score commitments plus QoreSeal-encrypted critiques during `CommitOpen`, reveal during `RevealOpen`, and let `DocketDesk.sol` compute the weighted winner deterministically. Chair identity unsealing unlocks only after the tally finalizes.
 4. **Zero-Trust Verification:** Any third party can export a `docket-audit-v1` JSON bundle and re-verify every ciphertext hash, ballot commitment, ML-DSA-87 commit/reveal signature, and weighted total directly against live QoreChain Diana state in the browser (`/verify`) or via CLI (`pnpm verify`).
