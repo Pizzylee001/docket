@@ -71,6 +71,38 @@ pnpm verify
 | **`/verify`** | **Independent Zero-Trust Audit Verifier:** Load Diana Round `#2`, upload/paste any `docket-audit-v1` JSON bundle, cross-check against live Diana state, or click **Inject +1 Score Tamper** to confirm commitment and ML-DSA-87 failure detection. |
 | **`/lab`** | **Q-Day & Bias Attack Lab:** Execute 5 live adversarial drills directly against deployed `DocketDesk.sol` on Diana and local QoreSeal envelopes, inspecting exact refusal codes and latency. |
 
+## Interface Screenshots
+
+### 1. Overview & Live Dual-Channel QoreSeal Console (`/`)
+
+Real browser-side `@qorechain/qoreseal` hybrid ML-KEM-1024 + X25519 sealing (`7,100 B` Juror Dossier vs `3,564 B` Chair Identity Custody) and `4,627 B` ML-DSA-87 signing above live Diana rounds and `0x...0a02` `possessionProven` telemetry.
+
+![Overview and Dual-Channel QoreSeal Console](docs/screenshots/01-overview-console.png)
+
+### 2. Evaluation Rounds Workbench & Live `0x...0a02` Key Gate (`/rounds`)
+
+Inspect live rounds settled on QoreChain Diana, launch an interactive browser PQ round, or probe any `0x...` / `qor1...` address against Diana `0x...0a02` and `/qorechain/pqc/v1/kem/{address}`.
+
+![Evaluation Rounds Workbench](docs/screenshots/02-rounds-workbench.png)
+
+### 3. Live QoreChain Diana Round `#2` Ledger (`/rounds/2`)
+
+Anchored dual-channel QoreSeal ciphertext sizes and hashes, deterministic on-chain winner (`Submission #1`, `26,930` weighted points), post-tally winner identity unseal receipt, and all 6 ML-DSA-87 revealed ballots.
+
+![Live Diana Round 2 Ledger](docs/screenshots/03-diana-round-2.png)
+
+### 4. Independent Zero-Trust Audit Verifier (`/verify`)
+
+Recomputes every envelope `keccak256` hash, ballot commitment, 4,627-byte ML-DSA-87 commit/reveal signature, and deterministic tally against live Diana state, with a 1-click **Inject +1 Score Tamper** verification drill.
+
+![Independent Audit Verifier](docs/screenshots/04-audit-verifier.png)
+
+### 5. Q-Day & Bias Attack Lab (`/lab`)
+
+Live execution of all 5 adversarial refusal drills (`BadPqcSignature`, `NoPqcKey`, `RevealMismatch`, `WrongPhase` / `PrematureReveal`, and QoreSeal `DECRYPTION_FAILED`) against deployed `DocketDesk.sol` on Diana EVM `9800`.
+
+![Q-Day and Bias Attack Lab](docs/screenshots/05-attack-lab.png)
+
 ## Adversarial Refusal Matrix
 
 | Drill | Attack Vector | Enforcement Boundary | Observed Refusal |
